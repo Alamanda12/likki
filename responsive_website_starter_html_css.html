@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Website — Starter Template</title>
+  <meta name="description" content="A clean, responsive website starter using only HTML + CSS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ------------------------------
+       Base Reset & Variables
+    --------------------------------*/
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    :root {
+      --bg: #0b0c10;
+      --surface: #111218;
+      --muted-surface: #161823;
+      --text: #e8ebf1;
+      --muted: #9aa3b2;
+      --primary: #6aa1ff;
+      --primary-600: #4b86f6;
+      --accent: #7ef5cf;
+      --ring: rgba(106,161,255,.55);
+      --maxw: 1200px;
+      --radius: 1.25rem;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --trans: 200ms ease;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --muted-surface: #f1f3f9;
+        --text: #0e1320;
+        --muted: #5c6473;
+        --primary: #2f6bff;
+        --primary-600: #2358d6;
+        --accent: #00c2a8;
+        --ring: rgba(47,107,255,.35);
+        --shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -200px, rgba(106,161,255,.15), transparent 60%),
+                  radial-gradient(1200px 800px at -10% -300px, rgba(126,245,207,.12), transparent 60%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+
+    .container { width: min(100% - 2rem, var(--maxw)); margin-inline: auto; }
+
+    /* ------------------------------
+       Header / Nav
+    --------------------------------*/
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(10px);
+      background: color-mix(in hsl, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; }
+    .brand { display: inline-flex; gap: .6rem; align-items: center; font-weight: 800; letter-spacing: .3px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); box-shadow: var(--shadow); }
+    .nav-links { display: flex; gap: 1rem; align-items: center; }
+    .nav-links a { padding: .55rem .8rem; border-radius: .75rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { background: var(--muted-surface); color: var(--text); }
+
+    /* Mobile menu using details/summary (no JS) */
+    .mobile-toggle { display: none; }
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      details { position: relative; }
+      summary { list-style: none; cursor: pointer; padding: .55rem .8rem; border-radius: .75rem; color: var(--muted); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); }
+      summary::marker, summary::-webkit-details-marker { display: none; }
+      details[open] summary { background: var(--muted-surface); color: var(--text); }
+      .mobile-menu { position: absolute; right: 0; top: calc(100% + .5rem); background: var(--surface); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); border-radius: 1rem; padding: .5rem; box-shadow: var(--shadow); width: min(280px, 92vw); }
+      .mobile-menu a { display: block; padding: .65rem .8rem; border-radius: .75rem; color: var(--muted); }
+      .mobile-menu a:hover { background: var(--muted-surface); color: var(--text); }
+    }
+
+    /* ------------------------------
+       Hero
+    --------------------------------*/
+    .hero { padding: clamp(3rem, 5vw + 1rem, 6rem) 0 3rem; }
+    .hero-grid { display: grid; gap: 2rem; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .eyebrow { color: var(--muted); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2rem, 2.4rem + 1.2vw, 3.2rem); line-height: 1.15; margin: .6rem 0 1rem; }
+    .lead { font-size: clamp(1rem, .95rem + .5vw, 1.2rem); color: var(--muted); max-width: 60ch; }
+    .cta { margin-top: 1.5rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-weight: 600; padding: .8rem 1.1rem; border-radius: 999px; border: 1px solid transparent; transition: transform var(--trans), box-shadow var(--trans), background var(--trans), color var(--trans); }
+    .btn-primary { background: linear-gradient(180deg, var(--primary), var(--primary-600)); color: white; box-shadow: var(--shadow); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: color-mix(in oklab, var(--text) 18%, transparent); }
+    .btn-ghost:hover { background: var(--muted-surface); }
+
+    .hero-card { background: linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--surface) 70%, var(--bg))); border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    .stat { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1rem; align-items: center; padding: .6rem .8rem; border-radius: 1rem; background: var(--muted-surface); }
+    .stat b { font-size: 1.25rem; }
+
+    @media (max-width: 950px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ------------------------------
+       Feature Grid
+    --------------------------------*/
+    .section { padding: 3.5rem 0; }
+    .section h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); margin: 0 0 1rem; }
+    .kicker { color: var(--muted); max-width: 60ch; margin-bottom: 1.8rem; }
+    .grid { display: grid; gap: 1.2rem; }
+    .features { grid-template-columns: repeat(12, 1fr); }
+    .card { background: var(--surface); border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); transition: transform var(--trans), box-shadow var(--trans); }
+    .card:hover { transform: translateY(-2px); }
+    .chip { display: inline-block; font-size: .75rem; padding: .35rem .6rem; border-radius: 999px; background: var(--muted-surface); color: var(--muted); margin-bottom: .6rem; }
+
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 900px) {
+      .col-4, .col-6 { grid-column: span 12; }
+    }
+
+    /* ------------------------------
+       Gallery
+    --------------------------------*/
+    .gallery { grid-template-columns: repeat(12, 1fr); }
+    .tile { position: relative; overflow: hidden; border-radius: 1rem; aspect-ratio: 16 / 11; background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 20%, var(--muted-surface)), color-mix(in oklab, var(--accent) 20%, var(--muted-surface))); border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
+    .tile::after { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 220px at 20% 0%, rgba(255,255,255,.15), transparent 70%); }
+
+    /* ------------------------------
+       Callout / CTA band
+    --------------------------------*/
+    .cta-band { background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 10%, var(--surface)), var(--surface)); border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: var(--radius); padding: 2rem; text-align: center; box-shadow: var(--shadow); }
+
+    /* ------------------------------
+       Form
+    --------------------------------*/
+    form { display: grid; gap: 1rem; }
+    label { font-weight: 600; }
+    input, textarea { width: 100%; padding: .9rem 1rem; border-radius: .9rem; border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); background: var(--muted-surface); color: var(--text); }
+    textarea { min-height: 140px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    .inline { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 700px) { .inline { grid-template-columns: 1fr; } }
+
+    /* ------------------------------
+       Footer
+    --------------------------------*/
+    footer { padding: 2.5rem 0; color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.2rem; }
+    .footer-grid a { color: var(--muted); }
+    .footer-grid a:hover { color: var(--text); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* ------------------------------
+       Utility
+    --------------------------------*/
+    .mt-1{ margin-top: .25rem } .mt-2{ margin-top: .5rem } .mt-3{ margin-top: 1rem } .mt-4{ margin-top: 1.5rem }
+    .mb-1{ margin-bottom: .25rem } .mb-2{ margin-bottom: .5rem } .mb-3{ margin-bottom: 1rem } .mb-4{ margin-bottom: 1.5rem }
+    .center { text-align: center; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Home">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span>NovaSite</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="#contact">Get Started</a>
+      </nav>
+      <div class="mobile-toggle">
+        <details>
+          <summary>Menu</summary>
+          <div class="mobile-menu">
+            <a href="#features">Features</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+            <a class="btn btn-primary" href="#contact" style="width:100%; margin-top:.4rem;">Get Started</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Launch fast. Look sharp.</p>
+        <h1>Build a gorgeous website using only <span style="background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;">HTML + CSS</span>.</h1>
+        <p class="lead">This starter gives you a polished, responsive layout with a sticky header, feature cards, a gallery, and a contact form. No JavaScript required.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#features">Explore Features</a>
+          <a class="btn btn-ghost" href="#contact">Contact Us</a>
+        </div>
+        <div class="grid mt-4" style="grid-template-columns: repeat(3, minmax(0,1fr)); gap: .8rem;">
+          <div class="stat"><b>98%</b><span class="muted">Lighthouse a11y</span></div>
+          <div class="stat"><b>0 KB</b><span class="muted">JavaScript</span></div>
+          <div class="stat"><b>100%</b><span class="muted">Responsive</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img alt="Preview mockup" src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1200&auto=format&fit=crop" style="border-radius: 1rem; aspect-ratio: 16/10; object-fit: cover;">
+        <div class="grid mt-3" style="grid-template-columns: repeat(3, 1fr); gap: .8rem;">
+          <div class="tile"></div>
+          <div class="tile"></div>
+          <div class="tile"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Everything you need to start</h2>
+      <p class="kicker">A clean foundation with thoughtful typography, color tokens, and utility classes so you can ship in minutes.</p>
+      <div class="grid features">
+        <article class="card col-4">
+          <span class="chip">Design</span>
+          <h3>Modern Aesthetic</h3>
+          <p class="muted">Rounded corners, soft shadows, and balanced spacing out of the box.</p>
+        </article>
+        <article class="card col-4">
+          <span class="chip">Performance</span>
+          <h3>Lightweight</h3>
+          <p class="muted">Just HTML + CSS with no layout shifts and instant load.</p>
+        </article>
+        <article class="card col-4">
+          <span class="chip">Accessibility</span>
+          <h3>Keyboard Friendly</h3>
+          <p class="muted">Focus outlines, semantic tags, and contrast that meets WCAG.</p>
+        </article>
+        <article class="card col-6">
+          <span class="chip">Theming</span>
+          <h3>Dark & Light Ready</h3>
+          <p class="muted">Adapts to user preferences with <code>prefers-color-scheme</code>.</p>
+        </article>
+        <article class="card col-6">
+          <span class="chip">Layout</span>
+          <h3>Grid Utilities</h3>
+          <p class="muted">Quick column spans via <code>.col-4 / .col-6 / .col-12</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2>Show your work</h2>
+      <p class="kicker">Drop in your own images or product shots here. The grid adapts to any screen size.</p>
+      <div class="grid gallery">
+        <div class="col-6 tile"></div>
+        <div class="col-6 tile"></div>
+        <div class="col-4 tile"></div>
+        <div class="col-4 tile"></div>
+        <div class="col-4 tile"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing (sample content) -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <h2>Simple pricing</h2>
+      <p class="kicker">Transparent plans that scale with you.</p>
+      <div class="grid features">
+        <div class="card col-4">
+          <h3>Starter</h3>
+          <p class="muted">Great for personal sites</p>
+          <p><b>₹0</b>/mo</p>
+          <a class="btn btn-ghost" href="#">Choose Starter</a>
+        </div>
+        <div class="card col-4">
+          <h3>Pro</h3>
+          <p class="muted">For growing projects</p>
+          <p><b>₹499</b>/mo</p>
+          <a class="btn btn-primary" href="#">Choose Pro</a>
+        </div>
+        <div class="card col-4">
+          <h3>Business</h3>
+          <p class="muted">Teams & companies</p>
+          <p><b>₹1,499</b>/mo</p>
+          <a class="btn btn-ghost" href="#">Choose Business</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h3>Ready to launch?</h3>
+        <p class="muted mt-1">Replace the text, swap the images, and you’re live.</p>
+        <div class="cta center" style="justify-content:center;">
+          <a class="btn btn-primary" href="#contact">Start now</a>
+          <a class="btn btn-ghost" href="#">Download template</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact us</h2>
+      <p class="kicker">We usually reply within 24 hours.</p>
+      <form action="#" method="post">
+        <div class="inline">
+          <p>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required />
+          </p>
+          <p>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </p>
+        </div>
+        <p>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+        </p>
+        <p>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand"><span class="brand-logo" aria-hidden="true"></span><span>NovaSite</span></div>
+        <p class="mt-2 muted">© <span id="year"></span> NovaSite. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#" class="mt-1">About</a><br>
+        <a href="#">Careers</a><br>
+        <a href="#">Blog</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="#" class="mt-1">Docs</a><br>
+        <a href="#">Support</a><br>
+        <a href="#">Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tiny enhancement: current year (no layout impact).
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
